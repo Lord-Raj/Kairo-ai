@@ -27,30 +27,58 @@ promptBox.addEventListener("input",()=>{promptBox.style.height="auto";promptBox.
 promptBox.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}});
 sendBtn.addEventListener("click",send);
 
-async function send(){
-  const text=promptBox.value.trim(); if(!text||sendBtn.disabled)return;
-  $("#welcome").hidden=true; promptBox.value=""; promptBox.style.height="auto";
-  addMessage("user",text); history.push({role:"user",content:text}); save();
-  sendBtn.disabled=true; const waiting=addMessage("assistant","KAIRO is thinking…");
-  try{
-    const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,mode,history:history.slice(-12)})});
-    const raw = await res.text();
-let data;
 
-try {
-  data = JSON.parse(raw);
-} catch {
-  throw new Error("Server returned an empty or invalid response. HTTP status: " + res.status);
-}
-    
-if (!res.ok) {
-  throw new Error(data.error || "AI request failed. HTTP status: " + res.status);
-}
-    waiting.textContent=data.reply||"I couldn't create a response. Please try again.";
-    history.push({role:"assistant",content:waiting.textContent});save();
-}catch(err){
-  waiting.textContent = err.message;
-  waiting.classList.add("error");
+async function send() {
+  const text = promptBox.value.trim();
+  if (!text || sendBtn.disabled) return;
+
+  $("#welcome").hidden = true;
+  promptBox.value = "";
+  promptBox.style.height = "auto";
+
+  addMessage("user", text);
+  history.push({ role: "user", content: text });
+  save();
+
+  sendBtn.disabled = true;
+  const waiting = addMessage("assistant", "KAIRO is thinking…");
+
+  try {
+    const res = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        message: text,
+        mode,
+        history: history.slice(-12)
+      })
+    });
+
+    const raw = await res.text();
+    let data;
+
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      throw new Error(
+        "Server response: " + (raw || "EMPTY RESPONSE") +
+        " | HTTP status: " + res.status
+      );
+    }
+
+    if (!res.ok) {
+      throw new Error(data.error || "HTTP error: " + res.status);
+    }
+
+    waiting.textContent = data.reply || "No reply received.";
+    history.push({ role: "assistant", content: waiting.textContent });
+    save();
+
+  } catch (err) {
+    waiting.textContent = err.message;
+    waiting.classList.add("error");
+  } finally {
+    sendBtn.disabled = false;
+    promptBox.focus();
   }
-  finally{sendBtn.disabled=false;promptBox.focus();}
 }
