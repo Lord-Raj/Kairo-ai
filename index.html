@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101322">
+  <title>KAIRO AI</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand"><div class="brand-mark">K</div><div><strong>KAIRO</strong><small>YOUR AI ASSISTANT</small></div></div>
+      <button class="new-chat" id="newChat">＋ New chat</button>
+      <p class="side-label">MODES</p>
+      <nav class="modes" id="modes">
+        <button class="mode active" data-mode="General">✦ <span>General</span></button>
+        <button class="mode" data-mode="Study">▤ <span>Study</span></button>
+        <button class="mode" data-mode="Writing">✎ <span>Writing</span></button>
+        <button class="mode" data-mode="Maths">∑ <span>Maths</span></button>
+        <button class="mode" data-mode="Coding">⌘ <span>Coding</span></button>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> AI assistant <small>Online when deployed</small></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuBtn" aria-label="Open menu">☰</button>
+        <div><span class="top-title">KAIRO AI</span><span class="top-sub" id="modeLabel">General mode</span></div>
+        <button class="clear-btn" id="clearChat">Clear chat</button>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="welcome-orb">✦</div>
+          <p class="eyebrow">MEET YOUR AI ASSISTANT</p>
+          <h1>What can I help<br><span>you with today?</span></h1>
+          <p class="welcome-copy">Ask questions, learn something new, solve problems or bring your ideas to life.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Explain photosynthesis in simple words.">📚 <span><b>Learn something</b><small>Explain a topic simply</small></span></button>
+            <button class="suggestion" data-prompt="Help me make a realistic study timetable.">🗓️ <span><b>Plan my day</b><small>Create a study timetable</small></span></button>
+            <button class="suggestion" data-prompt="Give me 5 creative YouTube Shorts ideas.">💡 <span><b>Get ideas</b><small>Brainstorm something new</small></span></button>
+            <button class="suggestion" data-prompt="Help me understand this maths problem step by step.">∑ <span><b>Solve a problem</b><small>Understand it step by step</small></span></button>
+          </div>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <section class="composer-wrap">
+        <div class="composer">
+          <textarea id="prompt" rows="1" placeholder="Message KAIRO..." aria-label="Message KAIRO"></textarea>
+          <button id="sendBtn" class="send-btn" aria-label="Send message">↑</button>
+        </div>
+        <p class="disclaimer">KAIRO can make mistakes. Check important information.</p>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
