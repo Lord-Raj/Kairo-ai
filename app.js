@@ -34,8 +34,18 @@ async function send(){
   sendBtn.disabled=true; const waiting=addMessage("assistant","KAIRO is thinking…");
   try{
     const res=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,mode,history:history.slice(-12)})});
-    const data=await res.json();
-    if(!res.ok) throw new Error(data.error||"The AI service could not respond.");
+    const raw = await res.text();
+let data;
+
+try {
+  data = JSON.parse(raw);
+} catch {
+  throw new Error("Server returned an empty or invalid response. HTTP status: " + res.status);
+}
+
+if (!res.ok) {
+  throw new Error(data.error || "AI request failed. HTTP status: " + res.status);
+}
     waiting.textContent=data.reply||"I couldn't create a response. Please try again.";
     history.push({role:"assistant",content:waiting.textContent});save();
   }catch(err){waiting.textContent=err.message+" Check that the AI binding is enabled in Cloudflare.";waiting.classList.add("error");}
