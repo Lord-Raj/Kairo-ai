@@ -42,12 +42,15 @@ try {
 } catch {
   throw new Error("Server returned an empty or invalid response. HTTP status: " + res.status);
 }
-
+    
 if (!res.ok) {
   throw new Error(data.error || "AI request failed. HTTP status: " + res.status);
 }
     waiting.textContent=data.reply||"I couldn't create a response. Please try again.";
     history.push({role:"assistant",content:waiting.textContent});save();
-  }catch(err){waiting.textContent=err.message+" Check that the AI binding is enabled in Cloudflare.";waiting.classList.add("error");}
+}catch(err){
+  waiting.textContent = err.message;
+  waiting.classList.add("error");
+  }
   finally{sendBtn.disabled=false;promptBox.focus();}
 }
