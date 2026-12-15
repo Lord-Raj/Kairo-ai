@@ -1,6 +1,6 @@
 name = "kairo-ai"
 compatibility_date = "2026-12-15"
-pages_build_output_dir = "./public"
+pages_build_output_dir = "."
 
 [ai]
 binding = "AI"
